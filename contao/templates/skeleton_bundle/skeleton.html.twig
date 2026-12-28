@@ -1,7 +1,9 @@
 {% extends "@Contao/be_main" %}
+{% trans_default_domain 'contao_default' %}
 
 {% block main_content %}
   <div class="tl_listing_container">
-    Main Content: {{ foo }}
+    <p>{{ 'MSC.skeleton_intro'|trans }}</p>
+    <p>{{ 'MSC.skeleton_foo'|trans([foo]) }}</p>
   </div>
 {% endblock %}

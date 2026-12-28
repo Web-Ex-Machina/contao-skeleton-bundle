@@ -18,6 +18,9 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 class SkeletonBundle extends AbstractBundle
 {
+    /**
+     * @param array<mixed> $config
+     */
     public function loadExtension(array $config, ContainerConfigurator $containerConfigurator, ContainerBuilder $containerBuilder): void
     {
         $containerConfigurator->import('../config/services.yaml');

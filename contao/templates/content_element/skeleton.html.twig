@@ -1,0 +1,11 @@
+{% extends '@Contao/content_element/_base.html.twig' %}
+{% trans_default_domain 'contao_default' %}
+
+{% block content %}
+    {% if record %}
+        <h3>{{ record.title }}</h3>
+        {{ record.description|raw }}
+    {% else %}
+        <p>{{ 'MSC.skeleton_empty'|trans }}</p>
+    {% endif %}
+{% endblock %}

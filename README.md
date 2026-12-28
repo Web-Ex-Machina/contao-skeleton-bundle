@@ -1,56 +1,75 @@
 # Contao Skeleton Bundle
 
-A Simple Starter Bundle for Contao 5+ and PHP 8.2+
+A starter bundle for Contao 5.7 (Symfony 7.4) and PHP 8.3+.
 
-This repository provides a skeleton bundle for Contao 5+, designed to help you quickly create your own Contao bundle while following modern PHP development practices. It includes tools like Easy Coding Standard and Rector to help you maintain clean and structured code.
+Clone it, run the rename script, and you get a working bundle with examples and quality tools already set up.
 
 > [!WARNING]
->  **Important:** This bundle is experimental, any contributions are welcome!
+> This bundle is experimental, any contributions are welcome!
 
-## Features
+## What's inside
 
-- Compatible with Contao 5+ and PHP 8.2+
-- Pre-configured with modern best practices
-- Includes Easy Coding Standard for code styling
-- Uses Rector for automated refactoring
+| Example | Files |
+|---|---|
+| Content element (Twig) | `src/Controller/ContentElement/SkeletonController.php`, `contao/templates/content_element/skeleton.html.twig`, `contao/dca/tl_content.php` |
+| Back end table + model | `contao/dca/tl_skeleton.php`, `src/Model/SkeletonModel.php`, `contao/config/config.php` |
+| Custom back end page + menu entry | `src/Controller/BackendSkeletonController.php`, `src/EventListener/SkeletonBackendMenuListener.php`, `contao/templates/skeleton_bundle/skeleton.html.twig` |
+| Translations (EN / FR) | `contao/languages/{en,fr}/*.php`, used from PHP (`TranslatorInterface`, domain `contao_*`) and Twig (`trans` filter) |
+| Tests | `tests/` (PHPUnit 11) |
+| CI | `.github/workflows/ci.yml` (PHP 8.3 and 8.4) |
 
-## Installation Guide
+The content element displays a published record of the `tl_skeleton` table, so the examples work together.
 
-To use this bundle, follow these steps:
+## Getting started
 
-### Step 1: Download and Extract
+### 1. Get the code
 
-1. Download the repository as a ZIP file (you can do this from the "Code" dropdown in GitHub).
-2. Extract the ZIP file to your desired development location.
+Use the "Use this template" button on GitHub, or download the ZIP and extract it.
 
+### 2. Rename the bundle
 
-### Step 2: Rename Files and Namespace
+```bash
+php bin/rename-bundle.php --vendor=Acme --name=Blog
+```
 
-You need to rename certain files and namespaces to customize the bundle for your needs:
+This replaces `WebExMachina` / `Skeleton` / `skeleton` everywhere (namespaces, classes, table `tl_skeleton`, templates, file names) and sets the Composer package name (default `acme/contao-blog-bundle`, change it with `--package=`).
 
-1. **Rename vendor and bundle names**:
-    - Replace all instances of `WebExMachina` with your **Vendor Name** (e.g., `MyCompany`).
-    - Replace all instances of `SkeletonBundle` with your **Bundle Name** (e.g., `CustomBundle`).
+- `--dry-run` lists the changes without writing anything.
+- Without options, the script asks the questions.
+- Once done, the script deletes itself. `README.md`, `CHANGELOG.md` and `LICENSE` are not touched.
+- Then update the authors and homepage in `composer.json`, and the file header in `ecs.php`.
 
-2. Ensure this renaming is done both:
-    - In directory/file names.
-    - Inside the file contents (e.g., namespaces, classes, configuration files).
+### 3. Install the dependencies
 
-> [!TIP]
-> Use a text editor or IDE with a global find-and-replace feature to ensure all occurrences are updated.
+```bash
+composer update
+```
 
+### 4. Install it in a Contao project
 
-### Step 3: Install Dependencies
+Add the bundle as a path repository in the `composer.json` of your Contao 5.7 project, require it, then update the database (`contao:migrate`).
 
-Run the following commands in your terminal to install any required dependencies with Composer.
+## Quality tools
 
+| Command | What it does |
+|---|---|
+| `composer check-cs` | Check the coding standard (Contao Easy Coding Standard) |
+| `composer fix-cs` | Fix the coding standard |
+| `composer rector-dry` | Show the Rector changes without applying them |
+| `composer rector` | Apply the Rector changes |
+| `composer phpstan` | Static analysis (level 6) |
+| `composer test` | Run PHPUnit |
+| `composer ci` | Run all of the above, like the CI |
+
+> [!NOTE]
+> Version pins, to remove once Contao updates its tools:
+> - `symplify/easy-coding-standard` is pinned `<13.3.16`: newer versions dropped a fixer still used by the Contao coding standard.
+> - Rector uses the Contao 5 sets one by one (`CONTAO_50`, `CONTAO_51`, `CONTAO_53`) and the Symfony/Doctrine sets from the installed versions: the `UP_TO_CONTAO_5x` level sets of `contao/contao-rector` still use sets removed from Rector 2.6.2.
 
 ## Troubleshooting
 
-If you encounter any issues:
-- Ensure that you use PHP 8.2+.
-- Check that all references to `WebExMachina` and `SkeletonBundle` are renamed properly.
-
+- Use PHP 8.3+ with the `dom`, `intl` and `simplexml` extensions.
+- After renaming, run `composer dump-autoload` if classes are not found.
 
 ## Contribution
 
