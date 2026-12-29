@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.0.0 - 2026-12-29
 
 ### Added
 - Content element example (`SkeletonController` + Twig template) showing a `tl_skeleton` record.
