@@ -2,20 +2,26 @@
 
 declare(strict_types=1);
 
-use Rector\Config\RectorConfig;
 use Contao\Rector\Set\ContaoSetList;
-use Rector\Set\ValueObject\SetList;
+use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
-    ->withPaths([__DIR__ . '/src'])
+    ->withPaths([
+        __DIR__ . '/src',
+        __DIR__ . '/tests',
+        __DIR__ . '/contao',
+    ])
+    ->withPhpSets(php83: true)
+    // Symfony / Doctrine / PHPUnit sets picked from the installed versions
+    ->withComposerBased(doctrine: true, phpunit: true, symfony: true)
+    // ContaoLevelSetList::UP_TO_CONTAO_5x and the Contao 4 sets still use Rector classes removed in 2.6.2,
+    // so the Contao 5 sets are listed one by one
     ->withSets([
-        SetList::PHP_82,
-        ContaoSetList::CONTAO_413,
         ContaoSetList::CONTAO_50,
         ContaoSetList::CONTAO_51,
         ContaoSetList::CONTAO_53,
         ContaoSetList::ANNOTATIONS_TO_ATTRIBUTES,
-        ContaoSetList::FQCN
+        ContaoSetList::FQCN,
     ])
     ->withPreparedSets(
         deadCode: true,
@@ -23,9 +29,8 @@ return RectorConfig::configure()
         codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        instanceOf: true,
-        earlyReturn: true,
-        strictBooleans: true,
+        phpunitCodeQuality: true,
         doctrineCodeQuality: true,
-        symfonyCodeQuality: true
-    );
+        symfonyCodeQuality: true,
+    )
+;
